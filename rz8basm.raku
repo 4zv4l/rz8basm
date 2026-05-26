@@ -1,11 +1,11 @@
 #!/usr/bin/env raku
 
 grammar B8 {
-    token  TOP       { [ \h* <element> [ \h* <comment>?] \h* ]* %% \n+ }
-    token element    { <comment> || <label> || <statement> }
-    token comment    { ';' <( \N* )> }
-    token label      { <( <alnum>+ )> ':' }
-    token statement  { $<op>=[<alpha>+] [ \h+ $<arg>=['#'? <alnum>+]]*  }
+    token TOP       { [ \h* <element> [ \h* <comment>?] \h* ]* %% \n+ }
+    token element   { <comment> || <label> || <statement>             }
+    token comment   { ';' <( \N* )>                                   }
+    token label     { <( <alnum>+ )> ':'                              }
+    token statement { $<op>=[<alpha>+] [ \h+ $<arg>=['#'? <alnum>+]]* }
 }
 
 class B8-Action {
